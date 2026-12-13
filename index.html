@@ -7,9 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <!-- File giao diện chính sẽ nạp lần lượt các stylesheet nhỏ trong thư mục giao-dien/. -->
+  <link rel="stylesheet" href="giao-dien.css">
 </head>
 <body>
+  <!-- Màn hình đăng nhập và đăng ký. -->
   <div class="auth-screen" id="authScreen">
     <section class="auth-hero">
       <a class="brand auth-brand" href="#"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M5 20V7l7-4 7 4v13M9 20v-7h6v7M3 20h18M8 8h8"/></svg></span><span><strong>HỌC TRÌNH</strong><small>STUDY PATH</small></span></a>
@@ -50,6 +52,7 @@
     </section>
   </div>
 
+  <!-- Menu chính; giá trị data-view phải khớp với ID các màn hình bên dưới. -->
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#" data-view="dashboard" aria-label="Học Trình">
       <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M5 20V7l7-4 7 4v13M9 20v-7h6v7M3 20h18M8 8h8"/></svg></span>
@@ -71,6 +74,7 @@
     </div>
   </aside>
 
+  <!-- Khung ứng dụng gồm thanh đầu trang và nội dung các màn hình. -->
   <div class="app-shell">
     <header class="topbar">
       <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Mở menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -87,7 +91,9 @@
       </div>
     </header>
 
+    <!-- Mỗi section.view là một màn hình; điều hướng sẽ bật/tắt class active. -->
     <main class="main-content">
+      <!-- Tổng quan: mục tiêu, nhiệm vụ, lịch hôm nay và môn gần đây. -->
       <section class="view active" id="dashboardView">
         <div class="welcome-row"><div><p class="eyebrow" id="todayLabel">Hôm nay</p><h1>Chào buổi sáng, Hương <span>👋</span></h1><p class="subtitle">Bạn đã hoàn thành <strong id="completedToday">3/5</strong> nhiệm vụ hôm nay.</p></div><button class="primary-button" type="button" data-open-task><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm nhiệm vụ</button></div>
         <div class="dashboard-grid">
@@ -107,6 +113,7 @@
         <div class="subject-grid" id="dashboardSubjects"></div>
       </section>
 
+      <!-- Lịch tuần và danh sách nhiệm vụ. -->
       <section class="view" id="plannerView">
         <div class="welcome-row"><div><p class="eyebrow">Study Planner</p><h1>Lịch học &amp; nhiệm vụ</h1><p class="subtitle">Sắp xếp công việc theo tuần và bám sát mục tiêu của bạn.</p></div><button class="primary-button" type="button" data-open-task><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm lịch học</button></div>
         <article class="card planner-shell">
@@ -116,12 +123,14 @@
         <article class="card planner-tasks planner-task-section"><div class="card-heading"><div><p class="eyebrow">Nhiệm vụ cá nhân</p><h2>Danh sách công việc</h2></div><span class="task-summary" id="taskSummary"></span></div><div class="task-list" id="plannerTasks"></div></article>
       </section>
 
+      <!-- Danh sách môn học và nội dung chương trình. -->
       <section class="view" id="subjectsView">
         <div class="welcome-row"><div><p class="eyebrow">My Subjects</p><h1>Môn học của tôi</h1><p class="subtitle" id="subjectsSubtitle">Tài liệu phù hợp với lớp và môn đã đăng ký.</p></div></div>
         <div class="subject-filter-row" id="subjectFilterRow"></div>
         <div class="subjects-workspace"><div class="subjects-page-grid" id="subjectsGrid"></div><article class="card subject-detail-card" id="subjectDetailCard"></article></div>
       </section>
 
+      <!-- Chọn môn, chủ đề và cấu hình bài luyện tập. -->
       <section class="view" id="quizView">
         <div class="welcome-row"><div><p class="eyebrow">Smart Quiz</p><h1>Luyện tập kiến thức</h1><p class="subtitle">Chọn đúng môn, chủ đề và loại câu hỏi phù hợp với lớp của bạn.</p></div></div>
         <div class="quiz-layout" id="quizLayout">
@@ -130,6 +139,7 @@
         </div>
       </section>
 
+      <!-- Các mục theo dõi kết quả học tập. -->
       <section class="view" id="errorsView"><div class="welcome-row"><div><p class="eyebrow">Error Notebook</p><h1>Sổ tay lỗi sai</h1><p class="subtitle">Xem lại câu sai và tiếp tục luyện tập.</p></div></div><div class="errors-layout" id="errorsLayout"></div></section>
 
       <section class="view" id="knowledgeView">
@@ -143,6 +153,7 @@
         <div class="analytics-grid"><article class="card chart-card"><div class="card-heading"><div><p class="eyebrow">7 ngày gần nhất</p><h2>Hoạt động học tập</h2></div></div><div class="bar-chart" id="barChart"></div></article><article class="card streak-card"><div class="card-heading"><div><p class="eyebrow">Chuỗi học tập</p><h2>Thói quen của bạn</h2></div></div><div id="streakCalendar"></div></article></div>
       </section>
 
+      <!-- Hồ sơ cá nhân và bộ đếm tập trung. -->
       <section class="view" id="profileView">
         <div class="welcome-row"><div><p class="eyebrow">Profile / Settings</p><h1>Hồ sơ cá nhân</h1><p class="subtitle">Quản lý thông tin học tập và tùy chỉnh tài khoản.</p></div></div>
         <div class="profile-layout">
@@ -155,8 +166,34 @@
     </main>
   </div>
 
+  <!-- Hộp thoại thêm nhiệm vụ và vùng thông báo nhanh. -->
   <div class="modal-backdrop" id="taskModal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true"><div class="card-heading"><div><p class="eyebrow">Nhiệm vụ mới</p><h2>Thêm công việc</h2></div><button class="icon-button" type="button" data-close-task aria-label="Đóng">×</button></div><form id="taskForm"><label>Tên nhiệm vụ<input type="text" id="taskTitle" required placeholder="Ví dụ: Làm bài Sóng cơ"></label><div class="form-row"><label>Môn học<select id="taskSubject"><option>Vật lý</option><option>Toán</option><option>Hóa học</option><option>Tiếng Anh</option></select></label><label>Hạn hoàn thành<input type="datetime-local" id="taskDue"></label></div><label>Độ ưu tiên<select id="taskPriority"><option value="high">Cao</option><option value="medium" selected>Trung bình</option><option value="low">Thấp</option></select></label><button class="primary-button full-button" type="submit">Lưu nhiệm vụ</button></form></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <!-- Script thường dùng chung trạng thái toàn cục; giữ thứ tự nạp và để khoi-dong.js cuối cùng. -->
+  <script src="chuc-nang/00-nen-tang/trang-thai.js"></script>
+  <script src="chuc-nang/00-nen-tang/chuong-trinh-hoc.js"></script>
+  <script src="chuc-nang/00-nen-tang/luu-tru.js"></script>
+  <script src="chuc-nang/00-nen-tang/thong-bao.js"></script>
+  <script src="chuc-nang/00-nen-tang/tien-ich-giao-dien.js"></script>
+  <script src="chuc-nang/00-nen-tang/tien-ich-tai-khoan.js"></script>
+  <script src="chuc-nang/00-nen-tang/dieu-huong.js"></script>
+  <script src="chuc-nang/00-nen-tang/nhiem-vu.js"></script>
+  <script src="chuc-nang/00-nen-tang/tim-kiem.js"></script>
+  <script src="chuc-nang/00-nen-tang/phim-tat.js"></script>
+
+  <script src="chuc-nang/01-dang-nhap/dang-nhap-dang-ky.js"></script>
+  <script src="chuc-nang/02-tong-quan/tong-quan.js"></script>
+  <script src="chuc-nang/03-lich-hoc/lich-hoc.js"></script>
+  <script src="chuc-nang/04-mon-hoc/mon-hoc.js"></script>
+  <script src="chuc-nang/05-bai-luyen-tap/cau-hinh-bai-luyen.js"></script>
+  <script src="chuc-nang/05-bai-luyen-tap/bat-dau-luyen-tap.js"></script>
+  <script src="chuc-nang/05-bai-luyen-tap/ket-qua-luyen-tap.js"></script>
+  <script src="chuc-nang/06-so-loi-sai/so-loi-sai.js"></script>
+  <script src="chuc-nang/07-ban-do-kien-thuc/ban-do-kien-thuc.js"></script>
+  <script src="chuc-nang/08-thong-ke/thong-ke.js"></script>
+  <script src="chuc-nang/09-ho-so/ho-so.js"></script>
+  <script src="chuc-nang/10-phong-tap-trung/phong-tap-trung.js"></script>
+
+  <script src="chuc-nang/00-nen-tang/khoi-dong.js"></script>
 </body>
 </html>

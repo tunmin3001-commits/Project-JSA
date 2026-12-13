@@ -1,0 +1,6 @@
+/* Điểm nạp CSS của trang; giữ thứ tự để các kiểu tinh chỉnh ghi đè phần nền. */
+@import url("./giao-dien/00-toan-cuc.css");
+@import url("./giao-dien/01-cac-man-hinh.css");
+@import url("./giao-dien/02-thanh-phan.css");
+@import url("./giao-dien/03-tinh-chinh.css");
+@import url("./giao-dien/04-man-hinh-nho.css");

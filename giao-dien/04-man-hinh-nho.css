@@ -1,0 +1,33 @@
+/* Điều chỉnh bố cục cho máy tính bảng và điện thoại. */
+@media (max-width: 1100px) {
+  .sidebar { width: 214px; }.app-shell { margin-left:214px; }.dashboard-grid { grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr); }.subject-grid { grid-template-columns:1fr; }.subject-card { height:82px; }
+}
+@media (max-width: 860px) {
+  .auth-screen { grid-template-columns: 1fr; overflow-y: auto; }
+  .auth-hero { min-height: 240px; padding: 24px; }
+  .auth-hero-content { margin: 40px 0 20px; }
+  .auth-hero-content h1 { font-size: 38px; }
+  .auth-benefits { display: none; }
+  .auth-panel { min-height: calc(100vh - 240px); }
+  .subject-checkboxes { grid-template-columns: repeat(2, 1fr); }
+  .calendar-layout,.subjects-workspace,.analytics-grid,.profile-layout { grid-template-columns: 1fr; }
+  .calendar-agenda { min-height: auto; }
+  .modern-week { grid-template-columns: repeat(4, 1fr); }
+  .quiz-selectors { grid-template-columns: 1fr; }
+  .quiz-answer-grid { grid-template-columns: 1fr; }
+  .quiz-taking-header { flex-direction:column; }
+  .quiz-header-actions { width:100%; flex-wrap:wrap; }
+  .quiz-side-panel { width:100%; }
+  .sidebar { transform:translateX(-100%); transition:.22s ease; box-shadow:12px 0 40px rgba(31,59,45,.12); }.sidebar.open { transform:none; }.app-shell { margin-left:0; }.menu-button { display:grid !important; }.topbar { padding:0 18px; }.search-box { width:min(360px,55vw); }.main-content { padding:24px 18px 36px; }.dashboard-grid,.quiz-layout { grid-template-columns:1fr; }.right-column { display:grid; grid-template-columns:1fr 1fr; }.schedule-card { height:auto; }.xp-card { height:auto; }.subjects-page-grid { grid-template-columns:repeat(2,1fr); }.knowledge-card { overflow:hidden; }
+}
+@media (max-width: 620px) {
+  .auth-hero { min-height: 210px; }
+  .auth-hero-content h1 { font-size: 32px; }
+  .auth-panel { padding: 24px 18px; }
+  .subject-checkboxes { grid-template-columns: 1fr 1fr; }
+  .calendar-layout { display: block; }
+  .calendar-agenda { display: none; }
+  .modern-week { grid-template-columns: repeat(2,1fr); }
+  .topbar { height:64px; }.search-box kbd,.streak-chip small { display:none; }.search-box { flex:1; width:auto; }.topbar-actions { gap:6px; }.streak-chip { height:40px; }.welcome-row { align-items:flex-start; }.welcome-row .primary-button { width:44px; overflow:hidden; white-space:nowrap; padding:0 14px; }.welcome-row h1 { font-size:25px; }.dashboard-grid { display:block; }.left-column,.right-column { display:flex; }.progress-card { height:auto; }.goal-progress { align-items:flex-start; }.progress-ring { width:96px;height:96px; }.progress-ring::before { width:76px;height:76px; }.goal-scores { grid-template-columns:1fr 1fr; }.schedule-card { margin-top:18px; }.xp-card { margin-bottom:18px; }.subject-grid { grid-template-columns:1fr; }.right-column { display:flex; }.subject-card { height:86px; }.week-grid { grid-template-columns:repeat(4,1fr); }.day-column { min-height:180px; }.subjects-page-grid,.stats-grid,.errors-layout { grid-template-columns:1fr; }.quiz-options,.form-row { grid-template-columns:1fr; }.legend { display:none; }.knowledge-card { height:420px; }.bar-chart { gap:6px; }.focus-card h1 { font-size:58px; }
+  .notification-panel { position:fixed; right:12px; left:12px; top:72px; width:auto; }
+}
